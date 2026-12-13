@@ -28,8 +28,12 @@ foreach ($files as $file) {
     if (preg_match('~^(node_modules/|storage/logs/|storage/framework/(views|sessions|cache)/|bootstrap/cache/|\.phpunit\.cache/)|(^|/)(\.phpunit\.result\.cache|\.phpunit-watcher.yml|\.pint.cache|index.lock)$|^reference/task-page-~', $relative) && basename($relative) !== '.gitignore') {
         continue;
     }
-    $zip->addFile($file->getPathname(), 'worldskills-event-platform/'.$relative);
+    $entry = 'worldskills-event-platform/'.$relative;
+    $zip->addFromString($entry, file_get_contents($file->getPathname()));
+    $zip->setCompressionName($entry, ZipArchive::CM_DEFLATE, 1);
     $count++;
 }
-$zip->close();
+echo "Compressing {$count} files...\n";
+if (!$zip->close()) { throw new RuntimeException('Cannot finish archive'); }
 echo "Created {$output} ({$count} files). Git history, vendor and SQLite data included. Local .env and runtime caches excluded.\n";
+
