@@ -34,6 +34,7 @@ foreach ($files as $file) {
     $count++;
 }
 echo "Compressing {$count} files...\n";
-if (!$zip->close()) { throw new RuntimeException('Cannot finish archive'); }
+if (! $zip->close()) {
+    throw new RuntimeException('Cannot finish archive');
+}
 echo "Created {$output} ({$count} files). Git history, vendor and SQLite data included. Local .env and runtime caches excluded.\n";
-
