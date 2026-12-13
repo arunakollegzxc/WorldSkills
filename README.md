@@ -1,66 +1,126 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# WorldSkills Event Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 12, PHP 8.2+, Blade, Bootstrap и Chart.js из предоставленных материалов. Автор локальных коммитов: **Мухаммад-Бобур <muhammadbobur779@gmail.com>**. Настройки автора действуют только в этом репозитории.
 
-## About Laravel
+## Быстрый запуск
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+На этом ноутбуке PHP находится в `C:\OSPanel\modules\PHP-8.4\php.exe`. Откройте PowerShell в папке проекта:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```powershell
+& 'C:\OSPanel\modules\PHP-8.4\php.exe' setup.php
+& 'C:\OSPanel\modules\PHP-8.4\php.exe' -S 127.0.0.1:8000 -t public
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Откройте **http://127.0.0.1:8000/login**. Для остановки сервера нажмите Ctrl+C.
 
-## Learning Laravel
+| Email организатора | Пароль |
+|---|---|
+| demo1@worldskills.org | demopass1 |
+| demo2@worldskills.org | demopass2 |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Учётная запись участника для API: фамилия `Yakovich`, код `35DGZX`.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Перенос на другой ноутбук
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. Перенесите готовый `worldskills-event-platform-ready.zip`, распакуйте целиком. Архив содержит **скрытую папку `.git`**, зависимости `vendor` и SQLite-базу. Для PHP не нужны Node.js, npm, Vite или CDN.
+2. Установите PHP 8.2+ с расширениями PDO SQLite, mbstring, openssl, fileinfo, DOM/XML, tokenizer, ctype, session, filter. С Open Server подойдёт PHP 8.4. Git нужен для истории и отправки в GitHub.
+3. Из распакованной папки выполните `php setup.php`. Скрипт создаёт локальный `.env`, ключ приложения, нужные каталоги, применяет миграции и импортирует дамп в пустую базу. Существующие регистрации не стираются. Затем выполните `php -S 127.0.0.1:8000 -t public`.
+4. Проверьте `git log --oneline` и `git status`. Не удаляйте `.git` и не создавайте новый репозиторий через `git init`: история уже есть.
 
-## Laravel Sponsors
+Если архивируете сами, включите **всю папку вместе с `.git`, `vendor` и `database/database.sqlite`**. Не используйте `git archive` или скачивание GitHub ZIP для переноса истории: они не включают `.git`. `.env`, `vendor`, база, логи и кэши намеренно исключены из Git. Git-клон восстанавливается командами `composer install` и `php setup.php`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+При переносе существующего проекта со своими данными сохраните отдельную копию базы перед любыми изменениями. Настройка не использует `migrate:fresh`.
 
-### Premium Partners
+## Отправка в GitHub, в том числе другой аккаунт
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Создайте пустой репозиторий в нужном аккаунте GitHub **без README и лицензии**. В папке проекта:
 
-## Contributing
+```sh
+git remote add origin https://github.com/NEW_ACCOUNT/NEW_REPOSITORY.git
+git push -u origin main
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Если `origin` уже существует:
 
-## Code of Conduct
+```sh
+git remote set-url origin https://github.com/NEW_ACCOUNT/NEW_REPOSITORY.git
+git push -u origin main
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Для другого репозитория можно также добавить второй remote: `git remote add second URL`, затем `git push -u second main`. Аккаунт, которым вы отправляете проект, может отличаться от автора коммитов. Уже созданные коммиты сохраняют имя и email Мухаммада-Бобура. Чтобы GitHub связал их с аккаунтом, добавьте и подтвердите `muhammadbobur779@gmail.com` в нужном аккаунте. Токены GitHub и пароли в проекте не хранятся.
 
-## Security Vulnerabilities
+Для **будущих** коммитов на втором ноутбуке можно оставить текущего автора или изменить локальные настройки:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```sh
+git config user.name "Новое имя"
+git config user.email "новый-email@example.com"
+```
 
-## License
+## MySQL / MariaDB
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+SQLite используется по умолчанию для переносимости. MySQL-схема находится в `database/schema/mysql.sql` и повторяет исходные таблицы, типы, индексы и связи. JSON в `database/seeders/dump.json` содержит все строки исходного `reference/files/database/db-dump.sql`; сидер импортирует их в порядке внешних ключей. Добавляются только две отдельные таблицы оценок, существующие таблицы предметной области не расширяются.
+
+Для отдельной **пустой** базы MySQL/MariaDB задайте в `.env`:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=worldskills_events
+DB_USERNAME=root
+DB_PASSWORD=
+SESSION_DRIVER=file
+```
+
+Удалите строку `DB_DATABASE`, оставшуюся от другого подключения, если она дублируется. Убедитесь, что доступно `pdo_mysql`. Затем `php artisan config:clear`, `php artisan migrate --seed`. Не импортируйте SQL вручную перед миграциями: миграция сама создаёт схему. Для MySQL 8.0.16+ / MariaDB с поддержкой CHECK действуют ограничения оценки 1–5. Автотесты выполняются на отдельной SQLite-базе в памяти; MySQL в этой среде не запускался.
+
+Для Open Server/Nginx/Apache укажите корневой каталог сайта **`public`**, не корень проекта. PHP development server выше работает без дополнительной настройки веб-сервера.
+
+## Реализованные требования
+
+| Раздел | Реализация |
+|---|---|
+| A1 | Вход/выход организаторов, хеши паролей, CSRF, ограничение попыток, запрет кэширования админки |
+| A2 | Мероприятия по дате, число регистраций, создание/редактирование, slug уникален внутри организатора |
+| A3 | Билеты, стоимость, одно правило доступности: дата или количество, создание/редактирование |
+| A4 | Talk/workshop, создание/редактирование сессий, проверка времени и занятости комнаты |
+| A5–A6 | Каналы и комнаты: создание, чтение, редактирование; только связи своего мероприятия |
+| A7 | Столбчатая диаграмма по сессиям, красное превышение вместимости, доступная таблица |
+| B1–B2 | Публичные предстоящие события и вложенное расписание, описания/доступность билетов |
+| B3 | Вход участника по фамилии и коду, md5(username) и отзыв токена при выходе |
+| B4 | Покупка/регистрация в транзакции, проверка доступности, отказ от повторной регистрации, список регистраций |
+| Оценки | Таблицы в 3НФ с FK, временем и оценкой 1–5; API для посещённых мероприятий и сессий |
+
+Дамп содержит **200 участников, 2 организатора, 5 мероприятий, 12 каналов, 16 комнат, 42 сессии, 12 билетов, 702 регистрации, 874 связи с сессиями**. Исходные даты 2018–2020 годов сохранены. Поэтому `/api/v1/events` сейчас возвращает пустой список: создайте мероприятие с будущей датой через админку. Проверять старые мероприятия можно по detail API независимо от даты.
+
+Отдельный пользовательский frontend для участников заданием не предусмотрен: для них реализован REST API. Покупка означает сохранение регистрации; платёжный шлюз не указан в задании. «Динамическая цена» реализована разными типами билетов с ценой и правилами доступности. Для talk цена всегда `null`, workshop может иметь доплату. Изменение дат мероприятия не переносит автоматически существующие сессии.
+
+## API
+
+Все URL начинаются с `/api/v1`. Передавайте `Accept: application/json` и `Content-Type: application/json`. Токен передаётся как `?token=...` по заданию, дополнительно поддерживается `Authorization: Bearer ...`.
+
+| Метод | URL | Тело |
+|---|---|---|
+| GET | `/events` | — |
+| GET | `/organizers/demo1/events/wsc-2019` | — |
+| POST | `/login` | `{"lastname":"Yakovich","registration_code":"35DGZX"}` |
+| POST | `/logout?token=TOKEN` | — |
+| POST | `/organizers/{organizer}/events/{event}/registration?token=TOKEN` | `{"ticket_id":1,"session_ids":[4,6]}` |
+| GET | `/registrations?token=TOKEN` | — |
+| POST | `/organizers/{organizer}/events/{event}/ratings?token=TOKEN` | `{"rating":5,"comment":"Great event"}` |
+| POST | `/sessions/{id}/ratings?token=TOKEN` | `{"rating":4}` |
+
+`session_ids` необязателен, принимает только workshop данного события, без дублей. Talk включён в основной билет. Для оценок посещение определяется регистрацией: событие не в будущем, сессия завершена, workshop выбран в регистрации. Повторная оценка обновляет существующую запись. Регистрации отсортированы по id. Вместимость отчёта — все регистрации события для talk и выбранные регистрации для workshop. Превышение вместимости подсвечивается, покупка workshop из-за вместимости не блокируется — это соответствует заданию.
+
+Токен md5(username) предсказуем — он сохранён именно для соответствия спецификации B3, для публичного продакшена его следует заменить случайным токеном. Демопароли также предназначены для задания.
+
+## Проверка
+
+```sh
+php vendor/pestphp/pest/bin/pest
+php vendor/laravel/pint/builds/pint --test app routes database/migrations database/seeders tests setup.php
+```
+
+Тесты проверяют импорт, вход/выход, tenant isolation на чтение и запись, вложенные чужие ID, slug, пересечение интервалов, создание/редактирование, API-формат и ошибки, доступность билетов, повторные покупки, выбор workshop, отзыв токенов и оценки. Настоящая SQLite-база не затрагивается: `phpunit.xml` принудительно включает `:memory:`.
+
+Исходные материалы сохранены в `reference/files`, текст задания — в `reference/task.txt`.

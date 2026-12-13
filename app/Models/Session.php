@@ -1,7 +1,26 @@
 <?php
+
 namespace App\Models;
+
 use Illuminate\Database\Eloquent\Model;
-class Session extends Model {
- protected $table='sessions'; public $timestamps=false; protected $guarded=[];
- protected $casts=['cost'=>'float']; public function room(){return $this->belongsTo(Room::class);} public function registrations(){return $this->belongsToMany(Registration::class,'session_registrations');}
+
+class Session extends Model
+{
+    protected $table = 'sessions';
+
+    public $timestamps = false;
+
+    protected $guarded = [];
+
+    protected $casts = ['cost' => 'float'];
+
+    public function room()
+    {
+        return $this->belongsTo(Room::class);
+    }
+
+    public function registrations()
+    {
+        return $this->belongsToMany(Registration::class, 'session_registrations');
+    }
 }
