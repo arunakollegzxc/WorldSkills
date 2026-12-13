@@ -1,23 +1,15 @@
 <?php
-
 namespace Database\Seeders;
-
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-
-class DatabaseSeeder extends Seeder
-{
-    /**
-     * Seed the application's database.
-     */
-    public function run(): void
-    {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-    }
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+class DatabaseSeeder extends Seeder {
+ public function run(): void {
+  $data=json_decode(file_get_contents(__DIR__.'/dump.json'),true);
+  DB::transaction(function()use($data){
+   foreach(['organizers','attendees','events','channels','rooms','event_tickets','sessions','registrations','session_registrations'] as $table)
+    foreach(array_chunk($data[$table],50) as $rows) DB::table($table)->insertOrIgnore($rows);
+   foreach([1,2] as $id) DB::table('organizers')->where('id',$id)->update(['email'=>"demo{$id}@worldskills.org",'password_hash'=>Hash::make("demopass{$id}")]);
+  });
+ }
 }
